@@ -216,7 +216,7 @@ export const saveCapturedTweetNote = async (
   const markdownFor = (images: TweetNoteImage[]) => tweetNoteMarkdown({ ...input, images });
   const created = await client.createMemo({
     notebookId,
-    title: clipMemoTitle(input.title),
+    title: input.title,
     contentMarkdown: markdownFor([]),
     tags: ["web-clip"],
   });
